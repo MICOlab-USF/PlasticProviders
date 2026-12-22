@@ -50,4 +50,25 @@ library(patchwork)
  # plot_layout(guides = "collect") &
   #theme(legend.position = "bottom")
 ```
+```{r}
+fluor<- as.data.frame(read_sheet("https://docs.google.com/spreadsheets/d/1CD3j0UDnl2OS758-qPO4wlwZ_-17WsuXdTr0ugH-ptc/edit?usp=sharing"))
+```
+```{r}
+fluor$CultureRnd <- as.character(fluor$CultureRnd)
 
+fluor %>% ggplot(aes(x=TimePt, y= Fluor)) + geom_point(aes(color = CultureRnd))  +facet_wrap(~Sample+Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())
+```
+```{r, warning = FALSE}
+pal_C <- c("#EF476F", "#118AB2", "#06D6A0", "#FFB703", "#073B4C", "#8338EC")
+
+FWC1010<- fluor %>% filter(Sample %in% c("FWC1010" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC1010")
+
+FWC1010
+```
+```{r, warning = FALSE}
+pal_C <- c("#EF476F", "#118AB2", "#06D6A0", "#FFB703", "#073B4C", "#8338EC")
+
+FWC126<- fluor %>% filter(Sample %in% c("FWC126" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC126")
+
+FWC126
+```
