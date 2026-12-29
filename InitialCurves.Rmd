@@ -33,44 +33,66 @@ fluor %>% ggplot(aes(x=TimePt, y= Fluor)) + geom_point(aes(color = CultureRnd)) 
 pal_C <- c("#EF476F", "#118AB2", "#06D6A0", "#FFB703", "#073B4C", "#8338EC",
            "#8D5524", "#7F7F7F", "#F77F00", "#80B918", "#F49AC2", "#6A040F")
 
-Thal<- fluor %>% filter(Species %in% c("Thalassiosira_pseudonana" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  + facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("Thalassiosira psuedonana")
+Thal<- fluor %>% filter(Species %in% c("Thalassiosira_pseudonana" )) %>%  ggplot(aes(x=Experiment_Day, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  + facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("Thalassiosira pseudonana")
 
 Thal
 ```
 
+
+```{r warning=FALSE}
+Thal_B12<- fluor %>% filter(Species %in% c("Thalassiosira_pseudonana" )) %>% filter(Incubator =="24C") %>% filter(CultureRnd %in% c("7", "8", "9")) %>% filter(Media != "L1") %>% ggplot(aes(x=Experiment_Day, y= Fluor)) +  geom_point(aes(color = Media), size = 1, alpha = 0.5)+ geom_smooth(aes(color = Media), se=FALSE, linewidth = 0.5)  + facet_grid( ~ CultureRnd, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = c( "#118AB2", "#EF476F")) + ggtitle("Thalassiosira pseudonana")
+
+Thal_B12
+```
+
+
+
 ```{r, warning=FALSE}
-Tis <- fluor %>% filter(Species %in% c("Tisochrysis"  )) %>%  ggplot(aes(x=TimePt, y= Fluor))  +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("Tisochrysis")
+Tis <- fluor %>% filter(Species %in% c("Tisochrysis"  )) %>%  ggplot(aes(x=Experiment_Day, y= Fluor))  +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("Tisochrysis")
 
 Tis
 ```
 
-```{r}
+```{r warning=FALSE}
+Tis_B12<- fluor %>% filter(Species %in% c("Tisochrysis" )) %>% filter(Incubator =="24C") %>% filter(CultureRnd %in% c("7", "8", "9")) %>% filter(Media != "L1") %>% ggplot(aes(x=Experiment_Day, y= Fluor)) +  geom_point(aes(color = Media), size = 1, alpha = 0.5)+ geom_smooth(aes(color = Media), se=FALSE, linewidth = 0.5)  + facet_grid( ~ CultureRnd, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = c( "#073B4C", "#F77F00")) + ggtitle("Tisochrysis")
+
+Tis_B12
+```
+
+
+
+```{r warning=FALSE}
 library(patchwork)
 
-#Thal + Tis +
- # plot_layout(guides = "collect") &
-  #theme(legend.position = "bottom")
+Thal_B12 / Tis_B12 
+
+```
+
+ggsave("TisThal_B12.png", width =8, height =4)
+
+
+```{r}
+KBfluor<- as.data.frame(read_sheet(
+  "https://docs.google.com/spreadsheets/d/1CD3j0UDnl2OS758-qPO4wlwZ_-17WsuXdTr0ugH-ptc/edit?usp=sharing",
+  col_types = "?????c??"
+))
 ```
 
 ```{r}
-fluor<- as.data.frame(read_sheet("https://docs.google.com/spreadsheets/d/1CD3j0UDnl2OS758-qPO4wlwZ_-17WsuXdTr0ugH-ptc/edit?usp=sharing"))
-```
 
-```{r}
-fluor$CultureRnd <- as.character(fluor$CultureRnd)
 
-fluor %>% ggplot(aes(x=TimePt, y= Fluor)) + geom_point(aes(color = CultureRnd))  +facet_wrap(~Sample+Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())
+KBfluor %>% ggplot(aes(x=ExperimentDay, y= Fluor)) + geom_point(aes(color = CultureRnd))  +facet_wrap(~Sample+Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())
 ```
 
 ```{r, warning = FALSE}
 
-FWC1010<- fluor %>% filter(Sample %in% c("FWC1010" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC1010")
+FWC1010<-KBfluor %>% filter(Sample %in% c("FWC1010" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC1010")
 
 FWC1010
 ```
 
 ```{r, warning = FALSE}
-FWC126<- fluor %>% filter(Sample %in% c("FWC126" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC126")
+FWC126<- KBfluor %>% filter(Sample %in% c("FWC126" )) %>%  ggplot(aes(x=TimePt, y= Fluor)) +  geom_point(aes(color = CultureRnd), size = 1, alpha = 0.5)+ geom_smooth(aes(color = CultureRnd), se=FALSE, linewidth = 0.5)  +facet_grid(Incubator~Media, scales = "free_y") + theme_bw() + scale_y_continuous(labels = label_comma())  + scale_color_manual(values = pal_C) + ggtitle("FWC126")
 
 FWC126
 ```
